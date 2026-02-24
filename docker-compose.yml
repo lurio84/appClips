@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  appclips:
+    build: .
+    container_name: appclips
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./prisma/dev.db:/app/prisma/dev.db
+      - ./public/clips:/app/public/clips
